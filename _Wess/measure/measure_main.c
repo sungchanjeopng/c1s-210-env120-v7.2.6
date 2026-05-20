@@ -86,8 +86,8 @@ U16 lMsr_aTvg[MnMSR_TVG_IDX_MAX][60] = {
 #define AUTO_GAIN_SAMPLE_MAX	70		// -20 ~ +50 range length
 #define AUTO_GAIN_SLOPE_RANGE	20		// Find min/max in echo position -20 ~ +20
 #define AUTO_GAIN_SEARCH_RANGE	9		// Search base gain -9 ~ +9
-#define AUTO_GAIN_VOLT_THR		159		// Valid signal threshold: 1.5V (255 = 2.4V)
-#define AUTO_GAIN_SLOPE_THR		53		// Valid slope threshold: 0.5V (max - min)
+#define AUTO_GAIN_VOLT_THR		170		// Valid signal threshold: 1.6V (255 = 2.4V)
+#define AUTO_GAIN_SLOPE_THR		85		// Valid slope threshold: 0.8V (max - min)
 #define AUTO_GAIN_LEVEL_MIN		50		// Skip AutoGain when empty - echo_pos <= 0.50m
 #define AUTO_GAIN_MIN			MnMSR_AMP_MIN
 #define AUTO_GAIN_MAX			MnMSR_AMP_MAX
@@ -929,7 +929,7 @@ void MEAS_PrcSub1(void)
 		return;
 	}
 
-	if(MnMSR_GetFgAutoGain())
+	if(lMsr.fAdc_full && MnMSR_GetFgAutoGain())
 	{
 		MEAS_AutoGain_Search(MsANL_GetDistMod());
 
@@ -950,6 +950,9 @@ void MEAS_PrcSub1(void)
 	ADC_ProcSmooth(MnEGN_GetSmthCnt(), MnEGN_GetSmthRng());
 
 	ANZ_CalcTrshd();
+
+	if(MsANL_GetFgEcoChk() == TRUE)
+		MsANL_SetCtEcho(MsANL_GetCtEcho() + 1);
 }
 
 void MEAS_ProcMain(void) 

@@ -309,9 +309,6 @@ void ANZ_CalcTrshd(void)      // Threshold
 	U08 trhd_low = MnEGN_GetTrhdLow();
 	U08 th_st_rg = MnEGN_GetThStRng();
 
-	if(lMsAnl.fEco_chk == TRUE)
-		lMsAnl.cEcho++;
-
 	if(th_st_rg == 0)
 		empty = lMsAnl.empty;
 	else
